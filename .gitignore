@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.eggs/
+
+outputs/
+checkpoints/
+data/teacher_data/
+*.pt
+*.pth
+*.safetensors
+
+.tensorboard/
+logs/
+wandb/
+.env

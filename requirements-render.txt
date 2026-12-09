@@ -1,0 +1,26 @@
+# Extra packages for render-mode training (teacher data collection), i.e. the
+# decoder server and the image-space teacher reward servers.
+aiohttp>=3.9
+fastapi
+uvicorn
+pydantic
+flask>=3.0,<4
+gunicorn
+
+# hpsv2_reward
+hpsv2==1.1.2
+open-clip-torch
+
+# geneval_reward: also needs mmdetection and mmcv, which are not on PyPI in a
+# form that matches this code. Install them from source:
+#   pip install -U openmim && mim install "mmcv>=2.0.0"  (see the mmdetection docs)
+#   pip install "git+https://github.com/open-mmlab/mmdetection.git"
+clip-benchmark
+
+# ocr_reward
+easyocr
+Levenshtein
+
+# Sampling / evaluation image generation
+torchvision
+qwen-vl-utils

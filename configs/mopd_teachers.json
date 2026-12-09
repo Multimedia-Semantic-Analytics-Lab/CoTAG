@@ -1,0 +1,14 @@
+{
+  "base": "/PATH/TO/UniAR-SFT",
+  "default": {
+    "full_checkpoint": "/PATH/TO/code_space_grpo_hps/checkpoint-16000"
+  },
+  "routes": {
+    "ocr": {
+      "full_checkpoint": "/PATH/TO/code_space_grpo_ocr/checkpoint-16000"
+    },
+    "geneval": {
+      "full_checkpoint": "/PATH/TO/code_space_grpo_geneval/checkpoint-16000"
+    }
+  }
+}

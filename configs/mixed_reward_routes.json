@@ -1,0 +1,16 @@
+{
+  "default": {
+    "model_path": "/PATH/TO/code_rm_hps",
+    "tokenizer_path": "/PATH/TO/UniAR-SFT"
+  },
+  "routes": {
+    "ocr": {
+      "model_path": "/PATH/TO/code_rm_ocr",
+      "tokenizer_path": "/PATH/TO/UniAR-SFT"
+    },
+    "geneval": {
+      "model_path": "/PATH/TO/code_rm_geneval",
+      "tokenizer_path": "/PATH/TO/UniAR-SFT"
+    }
+  }
+}
