@@ -1,9 +1,45 @@
+<div align="center">
+
 # CoTAG: Post-Training Visual Autoregressive Models in Native Code Space
+
+**Render-free post-training for visual autoregressive image generation —<br>every training signal lives on the visual codes the policy emits, no pixel decoding in the RL loop.**
+
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)](requirements.txt)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.7-EE4C2C?logo=pytorch&logoColor=white)](requirements.txt)
+[![Weights](https://img.shields.io/badge/%F0%9F%A4%97_Weights-Tangc03%2FCoTAG-yellow)](https://huggingface.co/Tangc03/CoTAG)
+[![Project Page](https://img.shields.io/badge/Project-Page-2f5fe0)](https://tangc03.github.io/CoTAG.github.io/)
+[![Stars](https://img.shields.io/github/stars/Tangc03/CoTAG?style=social)](https://github.com/Tangc03/CoTAG)
+
+[**Project Page**](https://tangc03.github.io/CoTAG.github.io/) &nbsp;·&nbsp; [**Hugging Face Weights**](https://huggingface.co/Tangc03/CoTAG) &nbsp;·&nbsp; [**Quick Start**](#installation) &nbsp;·&nbsp; [**Citation**](#citation)
+
+</div>
+
+---
+
+<p align="center">
+  <img src="assets/teaser.png" width="100%" alt="Teaser: previous post-training renders every rollout for pixel reward models; CoTAG trains with code-space reward models, faster and better on all benchmarks.">
+</p>
+
+<p align="center"><i><b>Post-training in native code space.</b> Conventional RL for image generation renders every rollout into pixels for a pixel-space reward model. CoTAG defines the reward directly on the visual codes the policy emits — like LLM post-training on text tokens — and improves every evaluated dimension.</i></p>
+
+## Highlights
+
+- **Render-free RL.** Neither the pixel renderer nor an image-space reward model is called during training; the loop closes on discrete BSQ codes.
+- **3.9x faster** per specialist and **2.0x faster** for the full mixed-reward pipeline, measured on 8x H20 production runs (one-time RM distillation included).
+- **Balanced gains on five benchmarks** (HPSv2, GenEval, LongText, DPG, OneIG) via Code-Space MOPD fusion of three reward specialists.
+- **Everything released** under Apache-2.0: three code reward models, three specialists, and the full training pipeline.
+
+## Method
 
 CoTAG is a decoder-free post-training pipeline for autoregressive image
 generation. A visual autoregressive policy emits discrete BSQ code sequences,
 and CoTAG defines every training signal directly on those codes, so neither
 the pixel renderer nor an image-space reward model is called during RL.
+
+<p align="center">
+  <img src="assets/method.png" width="100%" alt="Method overview: RM distillation, Code-Space GRPO with one specialist per reward, and Code-Space MOPD fusing the specialists into one student.">
+</p>
 
 It has three parts:
 
@@ -35,6 +71,64 @@ SFT policy ──rollout──> BSQ codes ──decoder──> image ──teach
 The code is built on [UniAR](https://github.com/ShareLab-SII/UniAR) (policy,
 BSQ tokenizer and SD3 renderer) and on a vendored fork of
 [TRL](https://github.com/huggingface/trl) (`UniARGRPOTrainer`).
+
+## Results
+
+### Code-Space GRPO vs. pixel-space GRPO
+
+| Model | Reward | Data | HPSv2 ↑ | GenEval ↑ | LongText ↑ | DPG ↑ | OneIG ↑ |
+|---|---|---|---|---|---|---|---|
+| SFT baseline | — | — | 0.298 | 0.811 | 0.859 | 84.12 | 0.752 |
+| Pixel-space GRPO | HPSv2 pixel RM | BLIP3o | 0.308 | 0.820 | 0.872 | 84.18 | 0.733 |
+| **Code-Space GRPO** | HPSv2 code RM | BLIP3o | **0.311** (+4.4%) | **0.841** (+3.7%) | 0.857 | **85.49** (+1.6%) | **0.752** |
+| *Transfer to ShareGPT-4o prompts, HPSv2 reward* | | | | | | | |
+| Pixel-space GRPO | HPSv2 pixel RM | ShareGPT-4o | 0.309 | 0.816 | 0.848 | 84.67 | 0.744 |
+| **Code-Space GRPO** | HPSv2 code RM | ShareGPT-4o | **0.310** (+4.0%) | **0.827** (+2.0%) | **0.860** (+0.1%) | **85.36** (+1.5%) | 0.701 |
+| *Transfer to ShareGPT-4o prompts, GenEval reward* | | | | | | | |
+| **Code-Space GRPO** | GenEval code RM | ShareGPT-4o | **0.301** (+1.0%) | **0.841** (+3.7%) | 0.833 | **85.47** (+1.6%) | 0.711 |
+
+All code-space methods use the same GRPO hyperparameters as the pixel-space
+baseline. **Bold**: better than the paired pixel-space run; percentages:
+improvement over the SFT baseline.
+
+### Code-Space MOPD
+
+| Method | HPSv2 ↑ | GenEval ↑ | LongText ↑ | DPG ↑ | OneIG ↑ |
+|---|---|---|---|---|---|
+| SFT baseline | 0.298 | 0.811 | 0.859 | 84.12 | 0.752 |
+| *Rendering required* | | | | | |
+| Render Mixed GRPO | 0.307 | *0.834* | 0.849 | 84.43 | 0.732 |
+| AR-DPO | **0.315** | 0.800 | *0.862* | *85.40* | *0.806* |
+| BoN-SFT | 0.301 | 0.826 | 0.859 | 84.75 | 0.770 |
+| *Render-free* | | | | | |
+| SeqKD | 0.303 | 0.815 | 0.854 | 84.59 | 0.774 |
+| Mixed GRPO with code RMs | 0.307 | **0.836** | 0.837 | 84.36 | 0.791 |
+| *CoTAG (ours)* | | | | | |
+| **Code-Space MOPD** | *0.310* (+4.0%) | *0.834* (+2.8%) | **0.873** (+1.6%) | **85.57** (+1.7%) | **0.812** (+8.0%) |
+
+All methods use mixed rewards. **Bold**: best per column; *italic*: second
+best; percentages: improvement of Code-Space MOPD over the SFT baseline.
+
+## Qualitative results
+
+<p align="center">
+  <img src="assets/qualitative.jpg" width="100%" alt="Qualitative comparison across GenEval, DPG, OneIG and LongText prompts: CoTAG follows counts, scene details and rendered text more faithfully than the baselines.">
+</p>
+
+<p align="center"><i>Evaluation samples from GenEval, DPG, OneIG and LongText (red text marks key prompt constraints). CoTAG (right) preserves object counts, scene details and rendered text where the baselines drift. More comparisons on the <a href="https://tangc03.github.io/CoTAG.github.io/#qualitative">project page</a>.</i></p>
+
+## Training cost
+
+<p align="center">
+  <img src="assets/cost.png" width="70%" alt="Training time: Render GRPO 283.8 h vs CoTAG 72.5 h per specialist; Render Mixed GRPO 352.6 h vs the full CoTAG pipeline 175.7 h.">
+</p>
+
+- **3.9x faster** per specialist (HPSv2 reward): 283.8 h → 72.5 h, including the one-time RM distillation.
+- **2.0x faster** for the full mixed-reward pipeline: 352.6 h → 175.7 h.
+- **<3%** of pipeline time spent on MOPD fusion (5 h).
+- Adding a new reward domain costs a predictable ~50 h (HPS 72.5 h, OCR 51.9 h, GenEval 46.3 h).
+
+Measured on production runs with 8x H20 GPUs and 16 rollouts per prompt.
 
 ## Repository layout
 
@@ -292,6 +386,25 @@ TensorBoard scalars to watch during Code-Space GRPO:
 
 If the reward rises but image quality drops, collect on-policy rollouts as
 additional teacher data and retrain the Code RM.
+
+## Citation
+
+If you find CoTAG useful in your research, please cite:
+
+```bibtex
+@misc{tang2026cotag,
+  title        = {CoTAG: Post-Training Visual Autoregressive Models in Native Code Space},
+  author       = {Tang, Chao and Tian, Ye and Shi, Qingyu and Sun, Yueyi and Ye, Tian and
+                  Wu, Jianzong and He, Wanggui and Liu, Mushui and Zhang, Aixi and
+                  Li, Jason and Jiang, Hao and Tong, Yunhai},
+  year         = {2026},
+  howpublished = {\url{https://github.com/Tangc03/CoTAG}}
+}
+```
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=Tangc03/CoTAG&type=Date)](https://star-history.com/#Tangc03/CoTAG&Date)
 
 ## License
 
