@@ -1,6 +1,8 @@
 <div align="center">
 
-# CoTAG: Post-Training Visual Autoregressive Models in Native Code Space
+# CoTAG
+
+**Implementation of the paper [CoTAG: Post-Training Visual Autoregressive Models in Native Code Space](https://tangc03.github.io/CoTAG.github.io/)**
 
 **Render-free post-training for visual autoregressive image generation —<br>every training signal lives on the visual codes the policy emits, no pixel decoding in the RL loop.**
 
