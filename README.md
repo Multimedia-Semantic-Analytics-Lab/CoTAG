@@ -11,7 +11,7 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.7-EE4C2C?logo=pytorch&logoColor=white)](requirements.txt)
 [![Weights](https://img.shields.io/badge/%F0%9F%A4%97_Weights-Tangc03%2FCoTAG-yellow)](https://huggingface.co/Tangc03/CoTAG)
 [![Project Page](https://img.shields.io/badge/Project-Page-2f5fe0)](https://tangc03.github.io/CoTAG.github.io/)
-[![Stars](https://img.shields.io/github/stars/Tangc03/CoTAG?style=social)](https://github.com/Tangc03/CoTAG)
+[![Stars](https://img.shields.io/github/stars/Multimedia-Semantic-Analytics-Lab/CoTAG?style=social)](https://github.com/Multimedia-Semantic-Analytics-Lab/CoTAG)
 
 [**Project Page**](https://tangc03.github.io/CoTAG.github.io/) &nbsp;·&nbsp; [**Hugging Face Weights**](https://huggingface.co/Tangc03/CoTAG) &nbsp;·&nbsp; [**Quick Start**](#installation) &nbsp;·&nbsp; [**Citation**](#citation)
 
@@ -400,13 +400,13 @@ If you find CoTAG useful in your research, please cite:
                   Wu, Jianzong and He, Wanggui and Liu, Mushui and Zhang, Aixi and
                   Li, Jason and Jiang, Hao and Tong, Yunhai},
   year         = {2026},
-  howpublished = {\url{https://github.com/Tangc03/CoTAG}}
+  howpublished = {\url{https://github.com/Multimedia-Semantic-Analytics-Lab/CoTAG}}
 }
 ```
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=Tangc03/CoTAG&type=Date)](https://star-history.com/#Tangc03/CoTAG&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=Multimedia-Semantic-Analytics-Lab/CoTAG&type=Date)](https://star-history.com/#Multimedia-Semantic-Analytics-Lab/CoTAG&Date)
 
 ## License
 
