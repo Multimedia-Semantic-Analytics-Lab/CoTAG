@@ -6,6 +6,7 @@
 
 **Render-free post-training for visual autoregressive image generation —<br>every training signal lives on the visual codes the policy emits, no pixel decoding in the RL loop.**
 
+[![Paper](https://img.shields.io/badge/arXiv-2612.20154-b31b1b.svg)](https://arxiv.org/abs/2612.20154)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)](requirements.txt)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.7-EE4C2C?logo=pytorch&logoColor=white)](requirements.txt)
@@ -13,7 +14,7 @@
 [![Project Page](https://img.shields.io/badge/Project-Page-2f5fe0)](https://tangc03.github.io/CoTAG.github.io/)
 [![Stars](https://img.shields.io/github/stars/Multimedia-Semantic-Analytics-Lab/CoTAG?style=social)](https://github.com/Multimedia-Semantic-Analytics-Lab/CoTAG)
 
-[**Project Page**](https://tangc03.github.io/CoTAG.github.io/) &nbsp;·&nbsp; [**Hugging Face Weights**](https://huggingface.co/Tangc03/CoTAG) &nbsp;·&nbsp; [**Quick Start**](#installation) &nbsp;·&nbsp; [**Citation**](#citation)
+[**Paper**](https://arxiv.org/abs/2612.20154) &nbsp;·&nbsp; [**Project Page**](https://tangc03.github.io/CoTAG.github.io/) &nbsp;·&nbsp; [**Hugging Face Weights**](https://huggingface.co/Tangc03/CoTAG) &nbsp;·&nbsp; [**Quick Start**](#installation) &nbsp;·&nbsp; [**Citation**](#citation)
 
 </div>
 
@@ -400,6 +401,9 @@ If you find CoTAG useful in your research, please cite:
                   Wu, Jianzong and He, Wanggui and Liu, Mushui and Zhang, Aixi and
                   Li, Jason and Jiang, Hao and Tong, Yunhai},
   year         = {2026},
+  eprint       = {2612.20154},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
   howpublished = {\url{https://github.com/Multimedia-Semantic-Analytics-Lab/CoTAG}}
 }
 ```
