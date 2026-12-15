@@ -395,16 +395,13 @@ additional teacher data and retrain the Code RM.
 If you find CoTAG useful in your research, please cite:
 
 ```bibtex
-@misc{tang2026cotag,
-  title        = {CoTAG: Post-Training Visual Autoregressive Models in Native Code Space},
-  author       = {Tang, Chao and Tian, Ye and Shi, Qingyu and Sun, Yueyi and Ye, Tian and
-                  Wu, Jianzong and He, Wanggui and Liu, Mushui and Zhang, Aixi and
-                  Li, Jason and Jiang, Hao and Tong, Yunhai},
-  year         = {2026},
-  eprint       = {2612.20154},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.CV},
-  howpublished = {\url{https://github.com/Multimedia-Semantic-Analytics-Lab/CoTAG}}
+@article{tang2026cotag,
+  title   = {CoTAG: Post-Training Visual Autoregressive Models in Native Code Space},
+  author  = {Tang, Chao and Tian, Ye and Shi, Qingyu and Sun, Yueyi and Ye, Tian and
+             Wu, Jianzong and He, Wanggui and Liu, Mushui and Zhang, Aixi and
+             Li, Jason and Jiang, Hao and Tong, Yunhai},
+  journal = {arXiv preprint arXiv:2612.20154},
+  year    = {2026}
 }
 ```
 
