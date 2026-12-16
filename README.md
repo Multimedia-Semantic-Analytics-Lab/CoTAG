@@ -4,7 +4,7 @@
 
 **Implementation of *CoTAG: Post-Training Visual Autoregressive Models in Native Code Space***
 
-**Render-free post-training for visual autoregressive image generation —<br>every training signal lives on the visual codes the policy emits, no pixel decoding in the RL loop.**
+**Render-free post-training for visual autoregressive image generation —<br>every training signal lives on the visual codes the policy emits, no pixel decoding in the post-training loop.**
 
 [![Paper](https://img.shields.io/badge/arXiv-2612.20154-b31b1b.svg)](https://arxiv.org/abs/2612.20154)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
@@ -28,7 +28,7 @@
 
 ## Highlights
 
-- **Render-free RL.** Neither the pixel renderer nor an image-space reward model is called during training; the loop closes on discrete BSQ codes.
+- **Render-free post-training.** Neither the pixel renderer nor an image-space reward model is called during training; the loop closes on discrete BSQ codes.
 - **3.9x faster** per specialist and **2.0x faster** for the full mixed-reward pipeline, measured on 8x H20 production runs (one-time RM distillation included).
 - **Balanced gains on five benchmarks** (HPSv2, GenEval, LongText, DPG, OneIG) via Code-Space MOPD fusion of three reward specialists.
 - **Everything released** under Apache-2.0: three code reward models, three specialists, and the full training pipeline.
@@ -38,7 +38,7 @@
 CoTAG is a decoder-free post-training pipeline for autoregressive image
 generation. A visual autoregressive policy emits discrete BSQ code sequences,
 and CoTAG defines every training signal directly on those codes, so neither
-the pixel renderer nor an image-space reward model is called during RL.
+the pixel renderer nor an image-space reward model is called during training.
 
 <p align="center">
   <img src="assets/method.png" width="100%" alt="Method overview: RM distillation, Code-Space GRPO with one specialist per reward, and Code-Space MOPD fusing the specialists into one student.">
